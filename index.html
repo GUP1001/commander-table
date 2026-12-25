@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Commander Table</title>
+<script>window.LINK = (location.hash.match(/^#k=(.+)$/) || [])[1] || ""; if (location.hash) history.replaceState(null, "", location.pathname + location.search); try { LINK = decodeURIComponent(LINK); } catch (e) { }</script>
+<meta name="theme-color" content="#1d1815">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Commander Table">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-startup-image" href="splash/750x1334.png" media="screen and (device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/1334x750.png" media="screen and (device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1242x2208.png" media="screen and (device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2208x1242.png" media="screen and (device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1125x2436.png" media="screen and (device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2436x1125.png" media="screen and (device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/828x1792.png" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/1792x828.png" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1242x2688.png" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2688x1242.png" media="screen and (device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1170x2532.png" media="screen and (device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2532x1170.png" media="screen and (device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1284x2778.png" media="screen and (device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2778x1284.png" media="screen and (device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1179x2556.png" media="screen and (device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2556x1179.png" media="screen and (device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1290x2796.png" media="screen and (device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2796x1290.png" media="screen and (device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1206x2622.png" media="screen and (device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2622x1206.png" media="screen and (device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1260x2736.png" media="screen and (device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2736x1260.png" media="screen and (device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1320x2868.png" media="screen and (device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2868x1320.png" media="screen and (device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1536x2048.png" media="screen and (device-width:768px) and (device-height:1024px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2048x1536.png" media="screen and (device-width:768px) and (device-height:1024px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1620x2160.png" media="screen and (device-width:810px) and (device-height:1080px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2160x1620.png" media="screen and (device-width:810px) and (device-height:1080px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1640x2360.png" media="screen and (device-width:820px) and (device-height:1180px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2360x1640.png" media="screen and (device-width:820px) and (device-height:1180px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1668x2224.png" media="screen and (device-width:834px) and (device-height:1112px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2224x1668.png" media="screen and (device-width:834px) and (device-height:1112px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1668x2388.png" media="screen and (device-width:834px) and (device-height:1194px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2388x1668.png" media="screen and (device-width:834px) and (device-height:1194px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1668x2420.png" media="screen and (device-width:834px) and (device-height:1210px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2420x1668.png" media="screen and (device-width:834px) and (device-height:1210px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/1488x2266.png" media="screen and (device-width:744px) and (device-height:1133px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2266x1488.png" media="screen and (device-width:744px) and (device-height:1133px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/2048x2732.png" media="screen and (device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2732x2048.png" media="screen and (device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<link rel="apple-touch-startup-image" href="splash/2064x2752.png" media="screen and (device-width:1032px) and (device-height:1376px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/2752x2064.png" media="screen and (device-width:1032px) and (device-height:1376px) and (-webkit-device-pixel-ratio:2) and (orientation:landscape)">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 0,#3a2d24,#1d1815 60%) #1d1815;color:#eee6d8;font:17px/1.45 "Avenir Next",ui-rounded,"SF Pro Rounded","Segoe UI",Roboto,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:920px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
+header{display:flex;gap:16px;align-items:center}header img{width:74px;height:74px;border-radius:17px;box-shadow:0 4px 14px #000a}h1{font-size:27px;line-height:1.15;margin:0}header p{margin:3px 0 0;color:#b9ad9b;font-size:15.5px}
+.card{background:#f3ecdd;color:#201b17;border-radius:20px;padding:20px;max-width:440px;margin:24px auto 0;box-shadow:0 10px 30px #0008}.card h2{font-size:21px;margin:0 0 4px}.card p{margin:6px 0 12px;color:#584f40;font-size:15.5px}
+label{display:block;font-weight:700;margin:8px 0 6px}input{font:inherit;font-size:18px;width:100%;min-height:52px;padding:8px 14px;border-radius:14px;border:1.5px solid #cbbfa6;background:#fffaf0;color:#201b17}input:focus{outline:3px solid #e3c06a;border-color:#e3c06a}.eye{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:15px;min-height:44px;font-weight:500}.eye input{width:22px;min-height:22px;accent-color:#2f6b52}
+button{font:inherit;font-weight:700;min-height:52px;padding:8px 20px;border-radius:14px;border:0;background:#2f6b52;color:#fff;cursor:pointer;touch-action:manipulation}.card button{width:100%;margin-top:8px;font-size:18px}button.quiet{background:none;color:#e3c06a;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.two{display:flex;justify-content:space-between;align-items:center;gap:8px}.two button{width:auto!important;margin:8px 0 0!important;min-height:44px;color:#7a5a1e;font-size:16px}.guide small button{display:block;min-height:44px;margin-top:8px;padding:0 16px;font-size:15px;background:#fff2;color:#eee6d8}.card .err{color:#a23d25;font-weight:700;min-height:1.45em;margin:8px 0 0!important}.bar{height:12px;border-radius:6px;background:#0002;overflow:hidden;margin:14px 0 8px}.bar i{display:block;height:100%;width:3%;border-radius:6px;background:linear-gradient(90deg,#2f6b52,#5aa07e);transition:width .25s}
+.mid{text-align:center;margin-top:10px}.foot{color:#8d8171;font-size:13px;margin-top:26px;text-align:center}.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@media(max-height:500px){main{padding-top:calc(12px + env(safe-area-inset-top,0px))}.card{margin-top:12px;padding:14px 18px}header img{width:54px;height:54px;border-radius:13px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main id="main"><noscript>This app needs JavaScript.</noscript></main>
+<script>"use strict";
+const BOOT = (() => {
+  const HERE = new URL(".", document.baseURI).href, NAME = "table " + new URL(HERE).pathname, at = (p) => HERE + "~" + p;
+  const TYPE = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", json: "application/json", webmanifest: "application/manifest+json", wasm: "application/wasm", png: "image/png", svg: "image/svg+xml", zip: "application/zip" };
+  const can = !!(window.isSecureContext && navigator.serviceWorker && window.caches && window.crypto && crypto.subtle), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  const standalone = () => navigator.standalone === true || matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches;
+  const wait = (ms) => new Promise((f) => setTimeout(f, ms)), box = () => caches.open(NAME);
+  const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const drawer = (mode, f) => new Promise((ok) => {
+    try {
+      const r = indexedDB.open("table-app", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onerror = r.onblocked = () => ok(null);
+      r.onsuccess = () => { try { const t = r.result.transaction("kv", mode), q = f(t.objectStore("kv")); t.oncomplete = () => { r.result.close(); ok(q && q.result !== undefined ? q.result : true); }; t.onerror = t.onabort = () => { r.result.close(); ok(null); }; } catch (e) { r.result.close(); ok(null); } };
+    } catch (e) { ok(null); }
+  });
+  const kv = { get: (k) => drawer("readonly", (s) => s.get(k)).then((v) => (v === true ? null : v)), set: (k, v) => drawer("readwrite", (s) => (v == null ? s.delete(k) : s.put(v, k))) };
+  const list = async (which) => { if (!can) return null; try { const r = await (await box()).match(at(which)); return r ? await r.json() : null; } catch (e) { return null; } };
+  const point = async (which, v) => { const c = await box(); return v ? c.put(at(which), new Response(JSON.stringify(v), { headers: { "content-type": TYPE.json } })) : c.delete(at(which)); };
+  async function version() {
+    const r = await fetch(HERE + "version.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error("version " + r.status); return r.json(); }
+  const tidyPass = (p) => p.normalize("NFKC").trim().replace(/\s+/g, " ");
+  async function derive(pass, lock) {
+    const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(tidyPass(pass)), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(lock.salt), iterations: lock.rounds }, raw, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }
+  const open = (key, iv, name, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(iv), additionalData: new TextEncoder().encode(name) }, key, data);
+  const unzip = async (data) => new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  const sealed = async (lock) => { const r = await fetch(HERE + "x/" + lock.index); if (!r.ok) throw new Error("list " + r.status); return r.arrayBuffer(); };
+  const index = async (key, lock, data) => JSON.parse(new TextDecoder().decode(await unzip(await open(key, lock.iv, "index", data || await sealed(lock)))));
+  async function unlock(pass, ver) {
+    const data = await sealed(ver.lock), key = await derive(pass, ver.lock); try { await index(key, ver.lock, data); } catch (e) { return null; }
+    await kv.set("key", { key, salt: ver.lock.salt }); return key;
+  }
+  async function storedKey(ver) { const x = await kv.get("key"); if (!x || !x.key || !ver.lock || x.salt !== ver.lock.salt) return null; const data = await sealed(ver.lock); try { await index(x.key, ver.lock, data); return x.key; } catch (e) { return null; } }
+  async function read(url, opt, on) {
+    const r = await fetch(url, opt); if (!r.ok) throw Object.assign(new Error(r.status + " " + url.slice(HERE.length)), { status: r.status });
+    if (!r.body || !r.body.getReader) { const b = await r.arrayBuffer(); on(b.byteLength); return b; }
+    const rd = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; on(value.length); }
+    const out = new Uint8Array(n); let k = 0; for (const p of parts) { out.set(p, k); k += p.length; } return out.buffer;
+  }
+  async function install(ver, { key = null, as = "current", on = () => { }, lanes = 3 } = {}) {
+    const files = ver.lock ? (await index(key, ver.lock)).files : ver.files;
+    const c = await box(), there = new Set((await c.keys()).map((r) => r.url)), todo = files.filter((f) => !there.has(at("f/" + f[1]))), size = (f) => f[5] || f[2], total = todo.reduce((a, f) => a + size(f), 0); let done = 0;
+    on(0, total);
+    const one = async (f) => {
+      const [p, hash, , name, iv] = f; let last;
+      for (let k = 0; k < 4; k++) {
+        let got = 0; const tick = (n) => { got += n; done += n; on(Math.min(done, total), total); };
+        try {
+          let b = name ? await read(HERE + "x/" + name, k ? { cache: "reload" } : {}, tick) : await read(HERE + p, { cache: k ? "reload" : "no-cache" }, tick);
+          if (name) b = await unzip(await open(key, iv, p, b));
+          if (hex(await crypto.subtle.digest("SHA-256", b)).slice(0, hash.length) !== hash) throw new Error("changed on the way: " + p);
+          await c.put(at("f/" + hash), new Response(b, { headers: { "content-type": TYPE[p.split(".").pop()] || "application/octet-stream" } })); return;
+        } catch (e) { last = e; done -= got; if (e.name === "QuotaExceededError") throw e; await wait(400 * 3 ** k); }
+      }
+      throw last;
+    };
+    const rest = todo.slice().sort((a, b) => size(b) - size(a)); await Promise.all(Array.from({ length: lanes }, async () => { while (rest.length) await one(rest.shift()); }));
+    const v = { v: ver.v, d: ver.d, lock: !!ver.lock, files: Object.fromEntries(files.map((f) => [f[0], [f[1], f[2]]])), at: Date.now() };
+    if (as === "current") { const c = await list("current"); if (c && c.v !== v.v) await point("previous", c); } await point(as, v); return v;
+  }
+  async function whole(v) { const c = await box(), there = new Set((await c.keys()).map((r) => r.url)); return Object.values(v.files).every(([h]) => there.has(at("f/" + h))); }
+  async function flip() { const n = await list("next"), c = await list("current"); if (!n || !await whole(n)) return false; await point("previous", c); await point("current", n); await point("next", null); await clean(); return true; }
+  async function back() { const p = await list("previous"), c = await list("current"); if (!p || !await whole(p)) return false; await point("next", null); await point("current", p); await point("previous", c); return true; }
+  async function clean() { const c = await box(), keep = new Set(); for (const w of ["current", "next", "previous"]) { const v = await list(w); if (v) for (const [h] of Object.values(v.files)) keep.add(at("f/" + h)); } for (const r of await c.keys()) if (r.url.startsWith(at("f/")) && !keep.has(r.url)) await c.delete(r); }
+  const DOOR = new URL("~key/", HERE).pathname, jar = (v, age) => { document.cookie = `table-key=${encodeURIComponent(v)}; path=${DOOR}; max-age=${age}; secure; samesite=strict`; };
+  const hand = (pass) => jar(pass, 86400), unhand = () => jar("", 0);
+  async function handed() {
+    const r = await worker(), c = new MessageChannel(), got = new Promise((ok) => { c.port1.onmessage = (e) => ok(e.data); setTimeout(() => ok(""), 6000); });
+    r.active.postMessage("handed", [c.port2]); return decodeURIComponent(await got || "");
+  }
+  async function forget() { unhand(); await kv.set("key", null); await caches.delete(NAME); }
+  const worker = async () => { await navigator.serviceWorker.register(HERE + "sw.js", { scope: HERE, updateViaCache: "none" }); return navigator.serviceWorker.ready; };
+  const persist = async () => { try { return !!(navigator.storage && navigator.storage.persist && (await navigator.storage.persisted() || await navigator.storage.persist())); } catch (e) { return false; } };
+  return { HERE, can, ios, standalone, kv, list, version, unlock, storedKey, install, whole, flip, back, clean, forget, worker, hand, unhand, handed, persist, tidyPass };
+})();
+
+"use strict";
+const GUIDE = (() => {
+  const UA = navigator.userAgent, tablet = /iPad/.test(UA) || /Macintosh/.test(UA) && navigator.maxTouchPoints > 1, ios = tablet || /iPhone|iPod/.test(UA);
+  const ver = +((UA.match(/Version\/(\d+)/) || [])[1] || 0), safari = ios && ver > 0 && !/CriOS|FxiOS|EdgiOS|OPT\/|GSA\//.test(UA), other = ios && /CriOS|FxiOS|EdgiOS/.test(UA);
+  const share = (x, y, s, c = "#4aa3ff") => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H5v12h14V9h-3M12 15V2M8 6l4-4 4 4"/></g>`;
+  const dots = (x, y, r, c = "#4aa3ff") => [0, 1, 2].map((i) => `<circle cx="${x + (i - 1) * r * 3.4}" cy="${y}" r="${r}" fill="${c}"/>`).join("");
+  const text = (x, y, t, s = 12, c = "#eee6d8", more = "") => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" ${more}>${t}</text>`, W = 300, H = 132;
+  const tap = (x, y, r = 19) => `<circle class="tapme" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e3c06a" stroke-width="3"/>`;
+  const pic = (inner, label) => `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="#120e0c" stroke="#fff3" stroke-width="1.5"/>${inner}</svg>`;
+  const line = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="6" rx="3" fill="#fff2"/>`, icon = (x, y, s) => `<image href="icons/icon-180.png" x="${x}" y="${y}" width="${s}" height="${s}" clip-path="inset(0 round ${s * 0.22}px)"/>`;
+  const page = `${line(24, 20, 120)}${line(24, 34, 190)}${line(24, 48, 90)}`;
+  const S = {
+    more: () => pic(`${page}<rect x="16" y="82" width="206" height="36" rx="18" fill="#2b2521"/>${text(119, 105, "address", 13, "#b9ad9b", 'text-anchor="middle"')}<circle cx="256" cy="100" r="18" fill="#2b2521"/>${dots(256, 100, 2.6)}${tap(256, 100, 23)}`, "The three dots at the right of the address"),
+    bar: () => pic(`${page}<rect x="0" y="78" width="${W}" height="53" fill="#221c18"/>${["M20 104l-8-8 8-8", "M56 88l8 8-8 8"].map((d, i) => `<path d="${d}" transform="translate(${12 + i * 14} 4)" fill="none" stroke="#6f6555" stroke-width="2.5" stroke-linecap="round"/>`).join("")}${share(133, 84, 1.4)}<path d="M204 92h20v20h-20zM252 90h12v12M246 96h12v12h-12z" fill="none" stroke="#6f6555" stroke-width="2"/>${tap(150, 100, 25)}`, "The Share button in the middle of the bar at the bottom"),
+    top: () => pic(`<path d="M2 19q0-17 17-17h262q17 0 17 17v35H2z" fill="#221c18"/><rect x="72" y="15" width="138" height="26" rx="13" fill="#38302a"/>${text(141, 33, "address", 12, "#b9ad9b", 'text-anchor="middle"')}${share(228, 15, 1.05)}<path d="M268 28h14M275 21v14" stroke="#6f6555" stroke-width="2.4" stroke-linecap="round"/>${tap(241, 28, 21)}${line(24, 72, 150)}${line(24, 88, 220)}${line(24, 104, 110)}`, "The Share button at the top right"),
+    add: () => pic(`<rect x="22" y="14" width="256" height="110" rx="14" fill="#2b2521"/>${text(40, 40, "Copy", 14, "#8d8171")}<path d="M36 51h228M36 87h228" stroke="#fff2"/>${text(40, 75, "Add to Home Screen", 15, "#eee6d8", 'font-weight="700"')}<path d="M244 60h18v18h-18zM253 64.500v9M248.500 69h9" fill="none" stroke="#4aa3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${text(40, 110, "Find on Page", 14, "#8d8171")}<rect class="tapme" x="28" y="52" width="244" height="34" rx="10" fill="none" stroke="#e3c06a" stroke-width="3"/>`, "The line Add to Home Screen in the list"),
+    ok: (sw) => pic(`<rect x="22" y="12" width="256" height="112" rx="14" fill="#2b2521"/>${text(36, 34, "Cancel", 12, "#8d8171")}${text(262, 34, "Add", 14, "#4aa3ff", 'font-weight="700" text-anchor="end"')}${tap(251, 29, 18)}<path d="M36 46h228" stroke="#fff2"/>${icon(38, 54, sw ? 34 : 44)}${text(sw ? 82 : 94, sw ? 76 : 81, "Commander Table", 14, "#eee6d8", 'font-weight="700"')}${sw ? `<path d="M36 95h228" stroke="#fff2"/>${text(40, 114, "Open as Web App", 12.5)}<rect x="228" y="100" width="34" height="19" rx="9.500" fill="#3f9d6d"/><circle cx="252" cy="109.500" r="8" fill="#fff"/>` : ""}`, "The Add button at the top right"),
+  };
+  const glyph = `<svg class="gl" viewBox="0 0 24 24" aria-label="Share">${share(0, 0, 1)}</svg>`;
+  function steps() {
+    const first = tablet ? [S.top(), `Tap <b>Share</b> ${glyph} at the top right, beside the address.`, "You only see three dots? Tap them, Share is inside."]
+      : ver >= 26 ? [S.more(), `Tap the <b>three dots</b> beside the address, then <b>Share</b> ${glyph}.`, "You see the Share sign right away? Then tap that."]
+        : [S.bar(), `Tap <b>Share</b> ${glyph} at the bottom of the screen.`, "No bar? Move the page down a little and it comes back."];
+    return [first, [S.add(), "Move the list up and tap <b>Add to Home Screen</b>.", "It stands below the row of apps. Not there? Tap “View More” or “Edit Actions” at the end of the list."], [S.ok(ver >= 26), "Tap <b>Add</b> at the top right.", ver >= 26 ? "Leave “Open as Web App” switched on." : ""]];
+  }
+  const html = (last) => `<ol class="guide">${steps().map(([p, t, s], i) => `<li><span class="no">${i + 1}</span>${p}<div>${t}${s ? `<small>${s}</small>` : ""}</div></li>`).join("")}${last ? `<li class="end"><span class="no">4</span><div>${last}</div></li>` : ""}</ol>`;
+  const css = `.guide{list-style:none;margin:14px 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}.guide li{position:relative;background:#fff1;border-radius:18px;padding:12px;font-size:16px;line-height:1.4}.guide svg:not(.gl){display:block;width:100%;height:auto;margin-bottom:10px}
+.guide .no{position:absolute;left:4px;top:4px;z-index:1;width:28px;height:28px;border-radius:50%;background:#e3c06a;color:#201b17;font-weight:800;display:grid;place-items:center;box-shadow:0 1px 4px #000a}.guide small{display:block;color:#b9ad9b;font-size:13.5px;margin-top:4px}.guide .gl{width:20px;height:20px;vertical-align:-4px}.guide .end{padding-left:44px;display:flex;align-items:center}.guide .end .no{left:8px;top:10px}
+.guide text{font-family:system-ui,sans-serif}@media(prefers-reduced-motion:no-preference){.guide .tapme{animation:tapme 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes tapme{50%{transform:scale(1.09);opacity:.55}}}`;
+  const st = document.createElement("style"); st.textContent = css; document.head.append(st);
+  return { html, ios, tablet, safari, other, ver };
+})();
+(() => {
+  const M = document.getElementById("main"), esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])), mb = (b) => (b / 1e6).toFixed(b < 9.95e6 ? 1 : 0);
+  const head = (t) => `<header><img src="icons/icon-180.png" alt="" width="74" height="74"><div><h1>Commander Table</h1><p>${t}</p></div></header>`, foot = '<p class="foot">Unofficial fan project, not made or endorsed by Wizards of the Coast. Card data and pictures: Scryfall.</p>';
+  const show = (h) => { M.innerHTML = h + foot; }, on = (id, f) => { const e = document.getElementById(id); if (e) e.addEventListener("click", f); };
+  let ver = null, link = window.LINK || "";
+  const card = (h, t = "A table for four, on your device") => show(head(t) + `<div class="card">${h}</div>`);
+  const trouble = (h, t, again) => { card(`<h2>${h}</h2><p>${t}</p>${again ? '<button id="again">Try again</button>' : ""}`); on("again", again); };
+  function guide() {
+    if (link && BOOT.can) BOOT.hand(link);
+    show(head("Three taps and it sits on your Home Screen like any other app.") + GUIDE.html(link ? 'Close Safari and open the new icon <b>Commander Table</b>. The first start fetches the app, about a minute.<small>Should it ask for the passphrase, copy it here first and tap “Paste” there.<button id="copy">Copy the passphrase</button></small>' : "Close Safari and open the new icon <b>Commander Table</b>. It asks for your passphrase once.") + `<p class="mid"><button class="quiet" id="here">Just try it here in the browser</button></p>`);
+    on("here", begin); on("copy", async () => { const b = document.getElementById("copy"); try { await navigator.clipboard.writeText(link); b.textContent = "Copied"; } catch (e) { b.textContent = link; } });
+  }
+  function askPass(msg) {
+    card(`<form id="f"><h2>Your passphrase</h2><p>Only once on this device. After that the app opens by itself.</p><input type="text" name="username" autocomplete="username" value="Commander Table" hidden><label for="p">Passphrase</label><input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><div class="two"><label class="eye"><input type="checkbox" id="see"> Show what I type</label><button type="button" class="quiet" id="paste">Paste</button></div><p class="err" id="e" role="alert">${msg || ""}</p><button id="go">Open the table</button></form>`);
+    const p = document.getElementById("p"), e = document.getElementById("e"), go = document.getElementById("go"); document.getElementById("see").addEventListener("change", (x) => { p.type = x.target.checked ? "text" : "password"; });
+    on("paste", async () => { try { const t = await navigator.clipboard.readText(); if (t.trim()) { p.value = t.trim(); document.getElementById("f").requestSubmit(); } } catch (err) { p.focus(); e.textContent = "Hold a finger on the field and choose Paste."; } });
+    document.getElementById("f").addEventListener("submit", async (x) => {
+      x.preventDefault(); if (!p.value.trim() || go.disabled) return p.focus(); go.disabled = true; go.textContent = "Checking…"; e.textContent = ""; await new Promise((r) => setTimeout(r, 30)); let key = null;
+      try { key = await BOOT.unlock(p.value, ver); } catch (err) { e.textContent = "This device could not check it: " + err.message; go.disabled = false; go.textContent = "Open the table"; return; }
+      if (key) { p.blur(); return fetchAll(key); }
+      go.disabled = false; go.textContent = "Open the table"; e.textContent = "That is not the passphrase. Capital letters count."; const c = document.querySelector(".card"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); p.select();
+    });
+  }
+  async function fetchAll(key) {
+    card('<h2>Getting the app</h2><p>Only this once. After that it starts without the internet.</p><div class="bar"><i id="b"></i></div><p id="n">Starting…</p>');
+    const b = document.getElementById("b"), n = document.getElementById("n");
+    try {
+      const sw = BOOT.worker(); BOOT.persist();
+      await BOOT.install(ver, { key, on: (d, t) => { if (t) { b.style.width = 3 + 97 * d / t + "%"; n.textContent = `${mb(d)} of ${mb(t)} MB`; } } });
+      n.textContent = "Setting the table…"; await sw; location.replace("./");
+    } catch (e) {
+      const full = e.name === "QuotaExceededError"; trouble(full ? "Not enough room" : "The connection was lost", full ? "The app needs about 40 MB on this device. Make some room and try again." : `What has arrived is kept, it goes on from there. <small>(${esc(e.message)})</small>`, begin);
+    }
+  }
+  async function begin() {
+    if (!BOOT.can || !window.DecompressionStream) return GUIDE.ios && !GUIDE.safari ? trouble("Please open this page in Safari", "This window can’t keep an app. Copy the address, open Safari and paste it there.") : trouble("This browser is too old", "The app needs iOS or iPadOS 16.4 or later, or a current browser. On the device: Settings, General, Software Update.");
+    try { ver = await BOOT.version(); } catch (e) { return trouble("No connection", "The app has not been loaded yet. Connect to the internet once, then it works without.", begin); }
+    card('<h2>One moment…</h2><p>Looking whether this device knows the passphrase.</p>');
+    let key = await BOOT.storedKey(ver); const from = [async () => link, () => BOOT.handed()];
+    for (const f of from) if (!key) try { const p = await f(); if (p) key = await BOOT.unlock(p, ver); } catch (e) { }
+    if (key) { if (BOOT.standalone() || !GUIDE.ios) BOOT.unhand(); return fetchAll(key); }
+    askPass(/[?&]start=new/.test(location.search) ? "The new version asks for it again." : "");
+  }
+  if (GUIDE.ios && !BOOT.standalone() && !/[?&]start/.test(location.search)) guide(); else begin();
+})();
+</script>
+</body>
+</html>
