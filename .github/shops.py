@@ -39,6 +39,8 @@ def main(out, old):
     d = open_("https://api.cardkingdom.com/api/v2/pricelist") if ids else None; d = json.load(d) if d else {"data": [], "meta": {}}
     for r in d["data"]:
         n, q = ids.get(r.get("scryfall_id")), r.get("condition_values") or {}
+        if "tournament" in (r.get("variation") or "").lower() or "not-tournament-legal" in r["url"]:
+            continue                                     # display cards that no table allows
         if n and q.get("nm_qty"):
             v = round(float(q["nm_price"]) * 100)
             if v and (n not in ck or v < ck[n][0]):
