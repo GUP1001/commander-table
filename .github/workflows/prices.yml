@@ -1,7 +1,7 @@
 name: Prices
 on:
   schedule:
-    - cron: "4,24,44 * * * *"      # GitHub starts timed jobs late or not at all; a file younger than 50 minutes is left alone
+    - cron: "17,47 * * * *"      # GitHub starts timed jobs late or not at all; a file younger than 50 minutes is left alone
   workflow_dispatch:
 permissions:
   contents: write
