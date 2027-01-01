@@ -27,5 +27,19 @@ async function file(p, q) {
   if (!cur) await list();
   if (!cur) return fetch(q);
   const f = cur.files[p]; if (!f) return new Response("not part of this app", { status: 404, headers: { "content-type": "text/plain" } });
-  return await at("f/" + f[0]) || (cur.lock ? new Response("missing", { status: 503 }) : fetch(q));
+  const r = await at("f/" + f[0]); if (r) return r;
+  if (cur.later && cur.later[p]) return (await (going[p] = going[p] || late(p, f[0], cur.later[p]).finally(() => delete going[p]))).clone();
+  return cur.lock ? new Response("missing", { status: 503 }) : fetch(q);
+}
+const going = {}, no = (status) => new Response("", { status });
+const key = () => new Promise((ok) => { const r = indexedDB.open("table-app", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onerror = r.onblocked = () => ok(null); r.onsuccess = () => { const q = r.result.transaction("kv").objectStore("kv").get("key"); q.onsuccess = () => { r.result.close(); ok(q.result && q.result.key); }; q.onerror = () => { r.result.close(); ok(null); }; }; });
+async function late(p, hash, [name, iv]) {
+  try {
+    const r = await fetch(HERE + (name ? "x/" + name : p), { cache: "no-cache" }); if (!r.ok) return no(r.status === 404 ? 410 : 503); let b = await r.arrayBuffer();
+    if (name) { b = await crypto.subtle.decrypt({ name: "AES-GCM", iv: Uint8Array.from(atob(iv), (c) => c.charCodeAt(0)), additionalData: new TextEncoder().encode(p) }, await key(), b); b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }
+    if (![...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map((x) => x.toString(16).padStart(2, "0")).join("").startsWith(hash)) return no(410);
+    const res = new Response(b, { headers: { "content-type": p.endsWith(".json") ? "application/json" : "application/octet-stream" } });
+    try { await (await caches.open(NAME)).put(HERE + "~f/" + hash, res.clone()); } catch (e) { /* no room: it is used and fetched again next time */ }
+    return res;
+  } catch (e) { return no(503); }
 }

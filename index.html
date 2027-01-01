@@ -112,8 +112,9 @@ const BOOT = (() => {
     const out = new Uint8Array(n); let k = 0; for (const p of parts) { out.set(p, k); k += p.length; } return out.buffer;
   }
   async function install(ver, { key = null, as = "current", on = () => { }, lanes = 3 } = {}) {
-    const files = ver.lock ? (await index(key, ver.lock)).files : ver.files;
-    const c = await box(), there = new Set((await c.keys()).map((r) => r.url)), todo = files.filter((f) => !there.has(at("f/" + f[1]))), size = (f) => f[5] || f[2], total = todo.reduce((a, f) => a + size(f), 0); let done = 0;
+    const all = ver.lock ? await index(key, ver.lock) : ver, files = all.files, late = new Set(all.later || []);
+    const c = await box(), there = new Set((await c.keys()).map((r) => r.url)), now = (await list("current") || {}).files || {}, used = ([p]) => !late.has(p) || !!now[p] && there.has(at("f/" + now[p][0]));
+    const todo = files.filter((f) => !there.has(at("f/" + f[1])) && used(f)), size = (f) => f[5] || f[2], total = todo.reduce((a, f) => a + size(f), 0); let done = 0;
     on(0, total);
     const one = async (f) => {
       const [p, hash, , name, iv] = f; let last;
@@ -129,10 +130,10 @@ const BOOT = (() => {
       throw last;
     };
     const rest = todo.slice().sort((a, b) => size(b) - size(a)); await Promise.all(Array.from({ length: lanes }, async () => { while (rest.length) await one(rest.shift()); }));
-    const v = { v: ver.v, d: ver.d, lock: !!ver.lock, files: Object.fromEntries(files.map((f) => [f[0], [f[1], f[2]]])), at: Date.now() };
+    const v = { v: ver.v, d: ver.d, lock: !!ver.lock, files: Object.fromEntries(files.map((f) => [f[0], [f[1], f[2]]])), ...(late.size ? { later: Object.fromEntries(files.filter((f) => late.has(f[0])).map((f) => [f[0], f.slice(3, 5)])) } : {}), at: Date.now() };
     if (as === "current") { const c = await list("current"); if (c && c.v !== v.v) await point("previous", c); } await point(as, v); return v;
   }
-  async function whole(v) { const c = await box(), there = new Set((await c.keys()).map((r) => r.url)); return Object.values(v.files).every(([h]) => there.has(at("f/" + h))); }
+  async function whole(v) { const c = await box(), there = new Set((await c.keys()).map((r) => r.url)); return Object.entries(v.files).every(([p, [h]]) => there.has(at("f/" + h)) || v.later && p in v.later); }
   async function flip() { const n = await list("next"), c = await list("current"); if (!n || !await whole(n)) return false; await point("previous", c); await point("current", n); await point("next", null); await clean(); return true; }
   async function back() { const p = await list("previous"), c = await list("current"); if (!p || !await whole(p)) return false; await point("next", null); await point("current", p); await point("previous", c); return true; }
   async function clean() { const c = await box(), keep = new Set(); for (const w of ["current", "next", "previous"]) { const v = await list(w); if (v) for (const [h] of Object.values(v.files)) keep.add(at("f/" + h)); } for (const r of await c.keys()) if (r.url.startsWith(at("f/")) && !keep.has(r.url)) await c.delete(r); }
