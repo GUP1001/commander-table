@@ -1,7 +1,7 @@
 name: Prices
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "4,24,44 * * * *"      # GitHub starts timed jobs late or not at all; a file younger than 50 minutes is left alone
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,13 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - id: age
+        run: |
+          at=$(curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/prices/prices.json" | head -c 60 | sed -n 's/.*"at":"\([^"]*\)".*/\1/p')
+          old=$(( ( $(date +%s) - $(date -d "${at:-2020-01-01}" +%s) ) / 60 )); echo "prices are $old minutes old"
+          [ "$old" -ge 50 ] || [ "${{ github.event_name }}" = workflow_dispatch ] && echo "go=1" >> "$GITHUB_OUTPUT" || true
       - uses: actions/checkout@v4
-      - run: python3 .github/prices.py "$RUNNER_TEMP/prices.json"
-      - run: |
+        if: steps.age.outputs.go
+      - if: steps.age.outputs.go
+        run: python3 .github/prices.py "$RUNNER_TEMP/prices.json"
+      - if: steps.age.outputs.go
+        run: |
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/prices/shops.json" -o "$RUNNER_TEMP/old.json" || true
           python3 .github/shops.py "$RUNNER_TEMP/shops.json" "$RUNNER_TEMP/old.json"
       # One commit that is replaced each time, on a branch of its own: the repository doesn't grow.
-      - run: |
+      - if: steps.age.outputs.go
+        run: |
           mkdir out && cd out && git init -q -b prices && mv "$RUNNER_TEMP/prices.json" "$RUNNER_TEMP/shops.json" .
           git -c user.name=prices -c user.email=prices@users.noreply.github.com add prices.json shops.json
           git -c user.name=prices -c user.email=prices@users.noreply.github.com commit -qm "Prices"
