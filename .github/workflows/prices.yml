@@ -13,9 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/prices.py "$RUNNER_TEMP/prices.json"
+      - run: |
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/prices/shops.json" -o "$RUNNER_TEMP/old.json" || true
+          python3 .github/shops.py "$RUNNER_TEMP/shops.json" "$RUNNER_TEMP/old.json"
       # One commit that is replaced each time, on a branch of its own: the repository doesn't grow.
       - run: |
-          mkdir out && cd out && git init -q -b prices && mv "$RUNNER_TEMP/prices.json" .
-          git -c user.name=prices -c user.email=prices@users.noreply.github.com add prices.json
+          mkdir out && cd out && git init -q -b prices && mv "$RUNNER_TEMP/prices.json" "$RUNNER_TEMP/shops.json" .
+          git -c user.name=prices -c user.email=prices@users.noreply.github.com add prices.json shops.json
           git -c user.name=prices -c user.email=prices@users.noreply.github.com commit -qm "Prices"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prices
